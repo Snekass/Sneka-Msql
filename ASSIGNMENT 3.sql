@@ -1,0 +1,47 @@
+USE EMPLOYEE;
+CREATE TABLE Employee1
+( EmpID INT PRIMARY KEY,
+EmpName VARCHAR(50),
+Department VARCHAR(30),
+Salary DECIMAL(10,2)
+);
+INSERT INTO Employee VALUES
+(101,'Rahul','IT',45000),
+(102,'Priya','HR',52000),
+(103,'Amit','Finance',60000),
+(104,'Sneha','IT',48000),
+(105,'John','HR',55000);
+SELECT * FROM Employee;
+
+START TRANSACTION;
+UPDATE Employee SET Salary = Salary + 5000 WHERE EmpID = 101;
+SELECT * FROM Employee;
+
+
+
+START TRANSACTION;
+UPDATE Employee SET Salary = Salary * 1.10 WHERE EmpID > 0;
+COMMIT;
+SELECT * FROM Employee;
+
+
+START TRANSACTION;
+UPDATE Employee SET Salary = Salary * 1.10 WHERE EmpID > 0;
+COMMIT;
+SELECT * FROM Employee;
+
+START TRANSACTION;
+DELETE FROM Employee WHERE EmpID IN (102, 105);
+SELECT * FROM Employee;
+ROLLBACK;
+SELECT * FROM Employee;
+
+
+START TRANSACTION;
+DELETE FROM Employee WHERE EmpID= 103;
+COMMIT;
+ROLLBACK;
+SELECT * FROM Employee;
+
+
+
